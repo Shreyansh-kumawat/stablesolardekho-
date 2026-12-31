@@ -40,6 +40,20 @@ return [
         'key_secret' => env('RAZORPAY_KEY_SECRET'),
     ],
 
+    // SmartPing (VISPL) SMS gateway for OTPs. SMS_PROVIDER=log only writes the OTP to the log (local dev).
+    'sms' => [
+        'provider' => env('SMS_PROVIDER', 'log'),
+    ],
+    'smartping' => [
+        'base_url'         => env('SMARTPING_BASE_URL'),
+        'username'         => env('SMARTPING_USERNAME'),
+        'password'         => env('SMARTPING_PASSWORD'),
+        'sender'           => env('SMARTPING_SENDER', 'RBATES'),
+        'otp_template_id'  => env('SMARTPING_OTP_TEMPLATE_ID'),
+        // Must match the DLT-approved template exactly; {otp} is replaced by the code.
+        'otp_text'         => env('SMARTPING_OTP_TEXT', 'Dear Customer, Your Login/Sign Up OTP is {otp} Please do not share it with anyone http://rebatesoft.co.in/ Rebatesoft Services'),
+    ],
+
     'payment' => [
         'upi_id'       => env('PAYMENT_UPI_ID', 'your-upi@bank'),
         'account_name' => env('PAYMENT_ACCOUNT_NAME', 'Stable Solar Energy'),

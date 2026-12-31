@@ -229,17 +229,18 @@ class UserController extends Controller
     public function sendPasswordOtp()
     {
         $user = Auth::user();
-        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        session(['password_otp' => $otp, 'password_otp_expires' => now()->addMinutes(10)]);
-
-        try {
-            \Illuminate\Support\Facades\Mail::raw("Your verification code for password change is: {$otp}\n\nThis code expires in 10 minutes.\n\n- Stable Solar Dekho", function ($msg) use ($user) {
-                $msg->to($user->email)->subject('Password Change Verification Code - Stable Solar Dekho');
-            });
-            return response()->json(['success' => true]);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to send email. Please try again.'], 500);
+        $mobile = \App\Services\SmsOtp::normalize($user->mobile_number);
+        if (!$mobile) {
+            return response()->json(['error' => 'Please add a valid mobile number in My Account first. The code is sent to it by SMS.'], 422);
         }
+
+        $otp = \App\Services\SmsOtp::generate();
+        session(['password_otp' => $otp, 'password_otp_expires' => now()->addMinutes(10), 'password_otp_tries' => 0]);
+
+        if (!\App\Services\SmsOtp::send($mobile, $otp)) {
+            return response()->json(['error' => 'Could not send the SMS right now. Please try again in a minute.'], 500);
+        }
+        return response()->json(['success' => true, 'mobile' => \App\Services\SmsOtp::mask($mobile)]);
     }
 
     public function verifyPasswordOtp(Request $request)
@@ -251,7 +252,13 @@ class UserController extends Controller
         if (!$storedOtp || !$expires || now()->gt($expires)) {
             return response()->json(['error' => 'Code expired. Please request a new one.'], 422);
         }
-        if ($otp !== $storedOtp) {
+        if (!is_string($otp) || !hash_equals($storedOtp, $otp)) {
+            $tries = session('password_otp_tries', 0) + 1;
+            if ($tries >= 5) {
+                session()->forget(['password_otp', 'password_otp_expires', 'password_otp_tries']);
+                return response()->json(['error' => 'Too many wrong attempts. Please request a new code.'], 422);
+            }
+            session(['password_otp_tries' => $tries]);
             return response()->json(['error' => 'Invalid code. Please try again.'], 422);
         }
         session(['password_otp_verified' => true]);
@@ -261,7 +268,7 @@ class UserController extends Controller
     public function changePassword(Request $request)
     {
         if (!session('password_otp_verified')) {
-            return response()->json(['error' => 'Please verify your email first.'], 422);
+            return response()->json(['error' => 'Please verify the code first.'], 422);
         }
         $password = $request->input('password');
         $confirmation = $request->input('password_confirmation');

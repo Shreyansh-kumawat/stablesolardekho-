@@ -140,18 +140,18 @@
         {{-- CHANGE PASSWORD SECTION --}}
         <div class="ud-section" id="sec-password">
             <h1 style="color:#fff;font-size:1.4rem;font-weight:800;margin:0 0 8px;">Change Password</h1>
-            <p style="color:#64748b;font-size:.85rem;margin:0 0 24px;">We'll send a verification code to your email for security.</p>
+            <p style="color:#64748b;font-size:.85rem;margin:0 0 24px;">We'll send a verification code to your mobile by SMS for security.</p>
 
             <div class="ud-card" style="max-width:440px;">
                 <div class="ud-card-body" style="padding:24px;">
                     <div id="pwdMsg" class="ud-msg"></div>
                     <div class="ud-pwd-step active" id="pwd-step1">
-                        <p style="color:#94a3b8;font-size:.85rem;margin:0 0 14px;">A 6-digit code will be sent to <strong style="color:#e2e8f0;">{{ $user->email }}</strong></p>
+                        <p style="color:#94a3b8;font-size:.85rem;margin:0 0 14px;">A 6-digit code will be sent by SMS to <strong style="color:#e2e8f0;">{{ \App\Services\SmsOtp::normalize($user->mobile_number) ? \App\Services\SmsOtp::mask(\App\Services\SmsOtp::normalize($user->mobile_number)) : 'your mobile (add it in My Account)' }}</strong></p>
                         <button class="ud-btn ud-btn-orange" id="sendOtpBtn" onclick="sendOtp()"><i class="fas fa-paper-plane" style="margin-right:6px;"></i> Send Verification Code</button>
                     </div>
                     <div class="ud-pwd-step" id="pwd-step2">
                         <div class="ud-form-group">
-                            <label>Enter 6-digit code sent to your email</label>
+                            <label>Enter 6-digit code sent to your mobile</label>
                             <input type="text" id="otpInput" maxlength="6" placeholder="000000" style="letter-spacing:8px;text-align:center;font-size:1.2rem;font-weight:700;">
                         </div>
                         <div style="display:flex;gap:10px;">
@@ -193,7 +193,7 @@ function sendOtp(){
     var btn=document.getElementById('sendOtpBtn');if(btn)btn.disabled=true;
     fetch('{{ route("user.password.sendOtp") }}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':'{{ csrf_token() }}'}})
     .then(function(r){return r.json();}).then(function(d){
-        if(d.success){showMsg('Code sent to your email!','success');document.querySelectorAll('.ud-pwd-step').forEach(function(s){s.classList.remove('active');});document.getElementById('pwd-step2').classList.add('active');}
+        if(d.success){showMsg('Code sent to your mobile!','success');document.querySelectorAll('.ud-pwd-step').forEach(function(s){s.classList.remove('active');});document.getElementById('pwd-step2').classList.add('active');}
         else{showMsg(d.error||'Failed to send code','error');if(btn)btn.disabled=false;}
     }).catch(function(){showMsg('Something went wrong','error');if(btn)btn.disabled=false;});
 }

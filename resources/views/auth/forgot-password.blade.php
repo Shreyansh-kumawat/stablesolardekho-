@@ -1,150 +1,40 @@
-﻿{{-- resources/views/auth/forgot-password.blade.php --}}
+﻿{{-- resources/views/auth/forgot-password.blade.php : step 1, registered mobile -> OTP by SMS --}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Forgot Password</title>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Bootstrap 5.3 -->
-    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .forgot-card {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(15px);
-            border-radius: 20px;
-            padding: 40px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            color: #fff;
-        }
-
-        .forgot-card h3 {
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .forgot-card p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .form-control {
-            border-radius: 10px;
-            border: none;
-            padding: 12px;
-        }
-
-        .form-control:focus {
-            box-shadow: 0 0 0 2px rgba(255,255,255,0.4);
-        }
-
-        .btn-custom {
-            background: #fff;
-            color: #764ba2;
-            font-weight: 600;
-            border-radius: 10px;
-            padding: 12px;
-            transition: 0.3s ease;
-        }
-
-        .btn-custom:hover {
-            background: #f1f1f1;
-            transform: translateY(-2px);
-        }
-
-        .logo-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .back-login {
-            text-align: center;
-            margin-top: 15px;
-        }
-
-        .back-login a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        .back-login a:hover {
-            text-decoration: underline;
-        }
-
-        .alert-success {
-            background-color: rgba(40,167,69,0.2);
-            border: none;
-            color: #fff;
-        }
-
-        .invalid-feedback {
-            color: #ffdede;
-        }
-    </style>
+    <title>Forgot Password — {{ config('app.name', 'Stable Solar Dekho') }}</title>
+    <link rel="stylesheet" href="/assets/css/toastr.min.css">
+    @include('auth.partials.otp-card-style')
 </head>
 <body>
+    <div class="otp-card">
+        <div class="otp-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+        </div>
+        <h1 class="otp-title">Forgot Password?</h1>
+        <p class="otp-desc">Enter the mobile number you registered with. We'll send you a 6-digit OTP by SMS.</p>
 
-<div class="forgot-card text-center">
+        <form method="POST" action="{{ route('password.email') }}" style="margin-top:24px;text-align:left;">
+            @csrf
+            <label class="f-label" for="mobile_number">Registered Mobile Number</label>
+            <input class="f-input" id="mobile_number" type="tel" name="mobile_number" inputmode="numeric"
+                   maxlength="14" value="{{ old('mobile_number') }}" placeholder="10-digit mobile number" required autofocus>
+            @error('mobile_number') <div class="f-error">{{ $message }}</div> @enderror
 
-    <div class="logo-icon">
-        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+            <button type="submit" class="btn-verify" style="margin-top:18px;">Send OTP</button>
+        </form>
+
+        <a href="{{ route('login') }}" class="back-link">&larr; Back to Login</a>
     </div>
 
-    <h3>Forgot Password?</h3>
-    <p>Enter your registered email to receive password reset link.</p>
-
-    {{-- Success Message --}}
-    @if (session('status'))
-        <div class="alert alert-success mt-3">
-            {{ session('status') }}
-        </div>
-    @endif
-
-    <form method="POST" action="{{ route('password.email') }}" class="mt-4">
-        @csrf
-
-        <div class="mb-3 text-start">
-            <label class="form-label text-white">Email Address</label>
-            <input type="email"
-                   name="email"
-                   value="{{ old('email') }}"
-                   class="form-control @error('email') is-invalid @enderror"
-                   placeholder="Enter your email"
-                   required autofocus>
-
-            @error('email')
-                <div class="invalid-feedback d-block">
-                    {{ $message }}
-                </div>
-            @enderror
-        </div>
-
-        <div class="d-grid mt-3">
-            <button type="submit" class="btn btn-custom">
-                Send Reset Link
-            </button>
-        </div>
-
-        <div class="back-login">
-            <a href="{{ route('login') }}">← Back to Login</a>
-        </div>
-
-    </form>
-
-</div>
-
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/assets/js/toastr.min.js"></script>
+    <script>
+        toastr.options={closeButton:true,progressBar:true,positionClass:'toast-top-right',timeOut:5000};
+        @if(Session::has('success')) toastr.success({!! json_encode(Session::get('success')) !!},'Success'); @endif
+        @if(Session::has('error')) toastr.error({!! json_encode(Session::get('error')) !!},'Error'); @endif
+    </script>
 </body>
 </html>

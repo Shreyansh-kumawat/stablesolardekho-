@@ -3,15 +3,14 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Mail\OtpMail;
 use App\Models\EmailOtp;
 use App\Models\User;
+use App\Services\SmsOtp;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -24,24 +23,23 @@ class RegisteredUserController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        // Save the mobile in one format (10 digits) so the unique check and SMS work.
+        $request->merge(['mobile_number' => SmsOtp::normalize($request->mobile_number) ?? $request->mobile_number]);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
-            'mobile_number' => ['nullable', 'string', 'max:20', 'unique:' . User::class . ',mobile_number'],
+            'mobile_number' => ['required', 'regex:/^[6-9]\d{9}$/'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ], [
-            'mobile_number.unique' => 'This mobile number is already registered. Please use a different number or log in.',
+            'mobile_number.required' => 'Please enter your mobile number. The OTP will be sent to it.',
+            'mobile_number.regex' => 'Please enter a valid 10-digit mobile number.',
             'email.unique' => 'This email is already registered. Please use a different email or log in.',
         ]);
 
-        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-
-        EmailOtp::where('email', $request->email)->delete();
-        EmailOtp::create([
-            'email' => $request->email,
-            'otp' => $otp,
-            'expires_at' => now()->addMinutes(10),
-        ]);
+        if (SmsOtp::findUser($request->mobile_number)) {
+            return back()->withInput()->withErrors(['mobile_number' => 'This mobile number is already registered. Please use a different number or log in.']);
+        }
 
         session([
             'reg_data' => [
@@ -52,13 +50,25 @@ class RegisteredUserController extends Controller
             ],
         ]);
 
-        try {
-            Mail::to($request->email)->send(new OtpMail($otp, $request->name));
-        } catch (\Exception $e) {
-            return back()->withInput()->with('error', 'Email bhejne me error aaya. Please try again.');
+        if (!$this->sendOtp($request->mobile_number)) {
+            return back()->withInput()->with('error', 'Could not send the OTP right now. Please try again in a minute.');
         }
 
-        return redirect()->route('otp.verify.form')->with('success', 'OTP sent to ' . $request->email);
+        return redirect()->route('otp.verify.form')->with('success', 'OTP sent to ' . SmsOtp::mask($request->mobile_number));
+    }
+
+    /** Creates a fresh OTP for this mobile (old ones removed) and sends it by SMS. */
+    private function sendOtp(string $mobile): bool
+    {
+        $otp = SmsOtp::generate();
+        // email_otps.email holds the identifier the OTP was sent to (here: the mobile number).
+        EmailOtp::where('email', $mobile)->delete();
+        EmailOtp::create([
+            'email' => $mobile,
+            'otp' => $otp,
+            'expires_at' => now()->addMinutes(10),
+        ]);
+        return SmsOtp::send($mobile, $otp);
     }
 
     public function showOtpForm(): View|RedirectResponse
@@ -74,11 +84,11 @@ class RegisteredUserController extends Controller
         $request->validate(['otp' => 'required|string|size:6']);
 
         $regData = session('reg_data');
-        if (!$regData) {
+        if (!$regData || empty($regData['mobile_number'])) {
             return redirect()->route('register')->with('error', 'Session expired. Please register again.');
         }
 
-        $otpRecord = EmailOtp::where('email', $regData['email'])
+        $otpRecord = EmailOtp::where('email', $regData['mobile_number'])
             ->where('otp', $request->otp)
             ->first();
 
@@ -98,7 +108,7 @@ class RegisteredUserController extends Controller
             session()->forget('reg_data');
             return redirect()->route('register')->with('error', 'This email is already registered. Please log in instead.');
         }
-        if (!empty($regData['mobile_number']) && User::where('mobile_number', $regData['mobile_number'])->exists()) {
+        if (SmsOtp::findUser($regData['mobile_number'])) {
             $otpRecord->delete();
             session()->forget('reg_data');
             return redirect()->route('register')->with('error', 'This mobile number is already registered. Please use a different number or log in.');
@@ -137,25 +147,14 @@ class RegisteredUserController extends Controller
     public function resendOtp(): RedirectResponse
     {
         $regData = session('reg_data');
-        if (!$regData) {
+        if (!$regData || empty($regData['mobile_number'])) {
             return redirect()->route('register')->with('error', 'Session expired. Please register again.');
         }
 
-        $otp = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-
-        EmailOtp::where('email', $regData['email'])->delete();
-        EmailOtp::create([
-            'email' => $regData['email'],
-            'otp' => $otp,
-            'expires_at' => now()->addMinutes(10),
-        ]);
-
-        try {
-            Mail::to($regData['email'])->send(new OtpMail($otp, $regData['name']));
-        } catch (\Exception $e) {
-            return back()->with('error', 'Email bhejne me error aaya. Please try again.');
+        if (!$this->sendOtp($regData['mobile_number'])) {
+            return back()->with('error', 'Could not send the OTP right now. Please try again in a minute.');
         }
 
-        return back()->with('success', 'New OTP sent to ' . $regData['email']);
+        return back()->with('success', 'New OTP sent to ' . SmsOtp::mask($regData['mobile_number']));
     }
 }

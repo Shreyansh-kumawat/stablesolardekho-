@@ -172,9 +172,10 @@
                 </div>
 
                 <div class="f-group">
-                    <label class="f-label" for="mobile_number">Mobile Number</label>
-                    <input class="f-input" id="mobile_number" type="tel" name="mobile_number"
-                        value="{{ old('mobile_number') }}" placeholder="+91 98765 43210">
+                    <label class="f-label" for="mobile_number">Mobile Number <span style="font-weight:400;opacity:.7;">(OTP will be sent here)</span></label>
+                    <input class="f-input" id="mobile_number" type="tel" name="mobile_number" inputmode="numeric"
+                        maxlength="14" required autocomplete="tel"
+                        value="{{ old('mobile_number') }}" placeholder="10-digit mobile number">
                     @error('mobile_number') <div class="f-error">{{ $message }}</div> @enderror
                 </div>
 
