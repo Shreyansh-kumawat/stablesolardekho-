@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Create Account — {{ config('app.name', 'Solar Panel') }}</title>
+    <title>Create Account - {{ config('app.name', 'Solar Panel') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link href="{{ asset('css/themes/solar-energy.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/toastr.min.css">
@@ -138,7 +138,7 @@
             </div>
 
             <div class="brand-features">
-                <div class="brand-feat"><span class="feat-dot"></span>Free account — no credit card needed</div>
+                <div class="brand-feat"><span class="feat-dot"></span>Free account - no credit card needed</div>
                 <div class="brand-feat"><span class="feat-dot"></span>Track your installation live</div>
                 <div class="brand-feat"><span class="feat-dot"></span>Exclusive deals &amp; early access</div>
                 <div class="brand-feat"><span class="feat-dot"></span>24/7 customer support</div>

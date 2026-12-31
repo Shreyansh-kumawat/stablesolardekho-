@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Services\SmsOtp;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -27,9 +28,44 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            // Holds an email address or a mobile number.
+            'email' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
         ];
+    }
+
+    public function messages(): array
+    {
+        return ['email.required' => 'Please enter your email or mobile number.'];
+    }
+
+    /** Log in by email, or by mobile number when the value is a valid Indian mobile. */
+    private function attemptLogin(): bool
+    {
+        $password = (string) $this->input('password');
+        $remember = $this->boolean('remember');
+        $mobile = $this->mobile();
+
+        if (! $mobile) {
+            return Auth::attempt(['email' => trim((string) $this->input('email')), 'password' => $password], $remember);
+        }
+
+        // Older accounts may share a mobile: the password decides which one it is.
+        foreach (SmsOtp::findUsers($mobile) as $user) {
+            if (Auth::attempt(['id' => $user->id, 'password' => $password], $remember)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** The 10-digit mobile, or null when an email was typed. */
+    private function mobile(): ?string
+    {
+        $login = (string) $this->input('email');
+
+        return str_contains($login, '@') ? null : SmsOtp::normalize($login);
     }
 
     /**
@@ -41,7 +77,7 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        if (! $this->attemptLogin()) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -80,6 +116,6 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->mobile() ?? $this->string('email')).'|'.$this->ip());
     }
 }

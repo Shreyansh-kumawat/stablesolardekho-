@@ -90,13 +90,13 @@
                     <div class="customer-meta">
                         <span class="tag bg-gray-100 text-gray-600">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                            {{ $user->mobile_number ?? '—' }}
+                            {{ $user->mobile_number ?? '-' }}
                         </span>
                         <span class="tag {{ $user->customer_orders_count > 0 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">
                             {{ $user->customer_orders_count }} order{{ $user->customer_orders_count != 1 ? 's' : '' }}
                         </span>
                         <span class="tag bg-blue-50 text-blue-600">
-                            {{ $user->created_at ? $user->created_at->format('d M Y') : '—' }}
+                            {{ $user->created_at ? $user->created_at->format('d M Y') : '-' }}
                         </span>
                         <span class="tag {{ $user->role_id == 4 ? 'bg-purple-100 text-purple-700' : ($user->role_id == 2 ? 'bg-orange-100 text-orange-700' : ($user->role_id == 1 ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-500')) }}">
                             {{ $user->role_id == 1 ? 'Master Admin' : ($user->role_id == 2 ? 'Secondary Admin' : ($user->role_id == 4 ? 'CP' : 'User')) }}

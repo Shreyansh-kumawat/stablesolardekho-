@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -25,9 +26,17 @@ class SmsOtp
     /** Finds a user by mobile, whatever format the number was saved in. */
     public static function findUser(string $mobile10): ?User
     {
+        return self::findUsers($mobile10)->first();
+    }
+
+    /** All users with this mobile (older accounts may share one), oldest first. */
+    public static function findUsers(string $mobile10): Collection
+    {
         return User::where('mobile_number', 'like', '%' . substr($mobile10, -5))
+            ->orderBy('id')
             ->get()
-            ->first(fn ($u) => self::normalize($u->mobile_number) === $mobile10);
+            ->filter(fn ($u) => self::normalize($u->mobile_number) === $mobile10)
+            ->values();
     }
 
     public static function generate(): string

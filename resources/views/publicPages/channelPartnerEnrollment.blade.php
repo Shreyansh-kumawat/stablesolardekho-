@@ -370,7 +370,7 @@
                     </a>
                 </div>
             @else
-            {{-- No application yet — Show Form --}}
+            {{-- No application yet - Show Form --}}
             <div class="cp-form-section-title">Fill Your Application</div>
             <form method="POST" action="{{ route('QueryCpInterest') }}">
                 @csrf
@@ -435,7 +435,7 @@
             </form>
             @endif
         @else
-            {{-- Not logged in — Show Login/Signup CTA --}}
+            {{-- Not logged in - Show Login/Signup CTA --}}
             <div class="cp-login-cta">
                 <div class="cp-login-cta-title">Login to Become a Channel Partner</div>
                 <div class="cp-login-cta-sub">Please login to your account to fill the application form. If you don't have an account, sign up first.</div>

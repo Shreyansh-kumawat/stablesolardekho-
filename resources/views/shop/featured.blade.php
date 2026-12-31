@@ -197,7 +197,7 @@
         </div>
         <div class="hero-tag">Hand-picked collection</div>
         <h1 class="hero-title">Our <span>Featured</span><br>Products</h1>
-        <p class="hero-sub">Top-rated solar panels, inverters and accessories — selected by our experts for quality and performance.</p>
+        <p class="hero-sub">Top-rated solar panels, inverters and accessories - selected by our experts for quality and performance.</p>
         <div class="hero-count">{{ $products->total() }} product{{ $products->total() != 1 ? 's' : '' }} featured</div>
     </div>
 </div>

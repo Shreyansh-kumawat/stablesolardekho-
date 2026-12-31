@@ -545,7 +545,7 @@ class InventoryController extends Controller
             $qty = (int) ($request->quantity ?? 0);
             $warehouseId = $request->destination_warehouse_id;
 
-            // Serial handling removed from New/Existing tabs — use Bulk Serial Upload for serial-tracked products
+            // Serial handling removed from New/Existing tabs - use Bulk Serial Upload for serial-tracked products
             $serialsInput = [];
 
             if ($qty > 0) {
@@ -660,7 +660,7 @@ class InventoryController extends Controller
     private function parseSerialsInput($input): array
     {
         if (!$input) return [];
-        // Split on any whitespace, comma, semicolon — gap = new serial
+        // Split on any whitespace, comma, semicolon - gap = new serial
         $parts = preg_split('/[\s,;]+/', (string) $input, -1, PREG_SPLIT_NO_EMPTY);
         $out = [];
         foreach ($parts as $p) {
@@ -1111,7 +1111,7 @@ class InventoryController extends Controller
                     $product = Product::whereRaw('LOWER(item_name) = ?', [strtolower(trim($item['item_name']))])->first();
                 }
                 if (!$product) {
-                    // Create new — save every field admin provided
+                    // Create new - save every field admin provided
                     if (empty($item['category_id'])) {
                         throw new \Exception('Product "' . $item['item_name'] . '" is new: please assign a category.');
                     }
@@ -1270,7 +1270,7 @@ class InventoryController extends Controller
     public function downloadSerialTemplate()
     {
         $filename = 'serial_upload_template.csv';
-        // Column A = # (numeric row: 1, 2, 3...) — starts a new product block
+        // Column A = # (numeric row: 1, 2, 3...) - starts a new product block
         // Column B = Item & Description
         //   - Product name line(s) (before SR.NO)
         //   - SR.NO. header row

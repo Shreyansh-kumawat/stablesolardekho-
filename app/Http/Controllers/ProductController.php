@@ -635,7 +635,7 @@ class ProductController extends Controller
             ->whereNotIn('customer_orders.status', ['delivered', 'cancelled'])
             ->exists();
         if ($activeOrders) {
-            return redirect()->back()->with('error', 'Cannot delete product "' . $product->item_name . '" — it has active (non-delivered) orders.');
+            return redirect()->back()->with('error', 'Cannot delete product "' . $product->item_name . '" - it has active (non-delivered) orders.');
         }
 
         \DB::table('customer_order_items')->where('product_id', $id)->delete();

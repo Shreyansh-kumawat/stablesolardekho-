@@ -55,11 +55,11 @@
                         <td class="px-4 py-3 font-mono text-xs text-gray-700 font-semibold">{{ $txn->order_number }}</td>
                         <td class="px-4 py-3">
                             <p class="font-semibold text-gray-800 text-xs">{{ $txn->user?->name ?? $txn->name }}</p>
-                            <p class="text-gray-400 text-xs">{{ $txn->user?->email ?? '—' }}</p>
+                            <p class="text-gray-400 text-xs">{{ $txn->user?->email ?? '-' }}</p>
                         </td>
                         <td class="px-4 py-3">
                             <span class="font-mono text-xs text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
-                                {{ $txn->razorpay_order_id ?? '—' }}
+                                {{ $txn->razorpay_order_id ?? '-' }}
                             </span>
                         </td>
                         <td class="px-4 py-3">
@@ -68,7 +68,7 @@
                                 {{ $txn->razorpay_payment_id }}
                             </span>
                             @else
-                            <span class="text-gray-400 text-xs">—</span>
+                            <span class="text-gray-400 text-xs">-</span>
                             @endif
                         </td>
                         <td class="px-4 py-3 text-right font-bold text-gray-800">₹{{ number_format($txn->total_amount, 0) }}</td>

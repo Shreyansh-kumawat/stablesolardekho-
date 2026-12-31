@@ -277,7 +277,7 @@
             color: var(--primary-blue) !important;
         }
 
-        /* Ecommerce submenu — light panel */
+        /* Ecommerce submenu - light panel */
         #submenu-ecommerce {
             background: transparent;
             border-radius: 8px;
@@ -529,7 +529,7 @@
         }
 
         /* ========================================
-           Global Admin Table — Mobile Horizontal Scroll
+           Global Admin Table - Mobile Horizontal Scroll
            ========================================
            Applies to every table in admin panel.
            Ensures side-scroll works on phones so Edit/Delete
@@ -714,8 +714,8 @@
                             if (isBadDataTable(jQuery(this))) skipAny = true;
                         });
                         if (skipAny) {
-                            // Skip DataTable init on bad tables — just return jQuery obj
-                            console.warn('[DataTables] Init skipped — empty tbody or column-count mismatch on', $this.selector || $this.get());
+                            // Skip DataTable init on bad tables - just return jQuery obj
+                            console.warn('[DataTables] Init skipped - empty tbody or column-count mismatch on', $this.selector || $this.get());
                             return $this;
                         }
                     }
@@ -915,7 +915,7 @@
                         var skip = false;
                         $t.each(function () { if (badTable(jQuery(this))) skip = true; });
                         if (skip) {
-                            console.warn('[DataTables] Init skipped — empty tbody or column mismatch on', $t.get(0));
+                            console.warn('[DataTables] Init skipped - empty tbody or column mismatch on', $t.get(0));
                             return $t;
                         }
                     }

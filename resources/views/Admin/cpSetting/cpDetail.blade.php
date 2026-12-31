@@ -1,6 +1,6 @@
 @extends('layouts.adminLayout')
 
-@section('title', $cp->cp_name . ' — CP Detail')
+@section('title', $cp->cp_name . ' - CP Detail')
 
 @section('css')
 <link href="/assets/css/fa-all.min.css" rel="stylesheet">
@@ -100,11 +100,11 @@
             </div>
             <div class="cp-info-item">
                 <label>Address</label>
-                <span>{{ $cp->full_address ?? '—' }}</span>
+                <span>{{ $cp->full_address ?? '-' }}</span>
             </div>
             <div class="cp-info-item">
                 <label>Pin Code</label>
-                <span>{{ $cp->zip_code ?? '—' }}</span>
+                <span>{{ $cp->zip_code ?? '-' }}</span>
             </div>
             <div class="cp-info-item">
                 <label>Joined</label>
@@ -168,7 +168,7 @@
                             @if($order->products)
                                 {{ count($order->products) }} item(s)
                             @else
-                                —
+                                -
                             @endif
                         </td>
                         <td style="font-weight:600;">₹{{ number_format($order->grand_total ?? 0, 2) }}</td>
@@ -211,7 +211,7 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $txn->created_at->format('d M Y H:i') }}</td>
-                        <td style="font-family:monospace;font-size:.8rem;">{{ $txn->txn_id ?? '—' }}</td>
+                        <td style="font-family:monospace;font-size:.8rem;">{{ $txn->txn_id ?? '-' }}</td>
                         <td>
                             <span class="badge-status {{ strtolower($txn->transaction_type) === 'credit' ? 'badge-credit' : 'badge-debit' }}">
                                 {{ ucfirst($txn->transaction_type) }}
@@ -220,8 +220,8 @@
                         <td style="font-weight:600;">₹{{ number_format($txn->amount, 2) }}</td>
                         <td>₹{{ number_format($txn->opening_balance ?? 0, 2) }}</td>
                         <td>₹{{ number_format($txn->closing_balance ?? 0, 2) }}</td>
-                        <td>{{ $txn->source ?? '—' }}</td>
-                        <td style="font-size:.8rem;color:#6b7280;">{{ $txn->remarks ?? '—' }}</td>
+                        <td>{{ $txn->source ?? '-' }}</td>
+                        <td style="font-size:.8rem;color:#6b7280;">{{ $txn->remarks ?? '-' }}</td>
                     </tr>
                     @endforeach
                 </tbody>
@@ -253,7 +253,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td style="font-weight:600;">{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>
-                        <td>{{ $user->mobile_number ?? '—' }}</td>
+                        <td>{{ $user->mobile_number ?? '-' }}</td>
                         <td>
                             @php $perms = is_array($user->cp_permissions) ? $user->cp_permissions : json_decode($user->cp_permissions ?? '[]', true); @endphp
                             @if(!empty($perms))

@@ -276,7 +276,7 @@
                 <div class="sa-avatar">{{ strtoupper(substr($admin->name, 0, 1)) }}</div>
                 <div>
                     <p class="sa-name">{{ $admin->name }}</p>
-                    <p class="sa-email">{{ $admin->email }} &middot; Joined {{ $admin->created_at ? $admin->created_at->format('d M Y') : '—' }}</p>
+                    <p class="sa-email">{{ $admin->email }} &middot; Joined {{ $admin->created_at ? $admin->created_at->format('d M Y') : '-' }}</p>
                 </div>
             </div>
             <form action="{{ route('removeSecondaryAdmin', $admin->id) }}" method="POST"

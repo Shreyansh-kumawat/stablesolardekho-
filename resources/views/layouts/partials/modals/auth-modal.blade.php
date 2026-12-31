@@ -18,10 +18,10 @@
                 @csrf
                 <div style="display:flex;flex-direction:column;gap:14px;">
                     <div>
-                        <label style="display:block;font-size:0.82rem;font-weight:600;color:#374151;margin-bottom:5px;">Email</label>
-                        <input id="auth-email" type="email" name="email" required
+                        <label style="display:block;font-size:0.82rem;font-weight:600;color:#374151;margin-bottom:5px;">Email or Mobile Number</label>
+                        <input id="auth-email" type="text" name="email" required autocomplete="username" autocapitalize="none"
                                style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:0.88rem;color:#1f2937;box-sizing:border-box;outline:none;"
-                               placeholder="your.email@example.com">
+                               placeholder="Email or 10-digit mobile number">
                     </div>
                     <div>
                         <label style="display:block;font-size:0.82rem;font-weight:600;color:#374151;margin-bottom:5px;">Password</label>
@@ -57,6 +57,12 @@
                         <input type="email" name="email" required
                                style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:0.88rem;color:#1f2937;box-sizing:border-box;outline:none;"
                                placeholder="your.email@example.com">
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:0.82rem;font-weight:600;color:#374151;margin-bottom:5px;">Mobile Number (OTP will be sent here)</label>
+                        <input type="tel" name="mobile_number" required inputmode="numeric" maxlength="14" autocomplete="tel"
+                               style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:0.88rem;color:#1f2937;box-sizing:border-box;outline:none;"
+                               placeholder="10-digit mobile number">
                     </div>
                     <div>
                         <label style="display:block;font-size:0.82rem;font-weight:600;color:#374151;margin-bottom:5px;">Password</label>

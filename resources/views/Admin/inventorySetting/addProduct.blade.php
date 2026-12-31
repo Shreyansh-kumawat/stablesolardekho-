@@ -204,7 +204,7 @@
                     </div>
                     <div class="col-md-8" id="epSerialBlock" style="display:none;">
                         <label class="form-label">Serial Numbers <span class="req">*</span>
-                            <small style="color:#0369a1; font-weight:500;"> — This product requires serial numbers. Enter one per line.</small>
+                            <small style="color:#0369a1; font-weight:500;"> - This product requires serial numbers. Enter one per line.</small>
                         </label>
                         <textarea class="form-control" id="epSerialsText" name="serial_numbers" rows="6" placeholder="Paste or type serial numbers here (one per line, or separated by commas/spaces)" oninput="onSerialsTextChange('ep')"></textarea>
                         <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
@@ -338,7 +338,7 @@
                             </div>
                             <div id="npNewNameHint" style="display:none; margin-top:6px; padding:6px 10px; background:#ecfdf5; border:1px solid #86efac; border-radius:6px; font-size:.75rem; color:#065f46;">
                                 <i class="fas fa-plus-circle me-1"></i>
-                                <span id="npNewNameMsg">This name doesn't exist — will be created as a new product.</span>
+                                <span id="npNewNameMsg">This name doesn't exist - will be created as a new product.</span>
                             </div>
                         </div>
                     </div>
@@ -595,7 +595,7 @@ function setMode(mode) {
     } else if (mode === 'bulk') {
         document.getElementById('existingProductSection').style.display = 'none';
         document.getElementById('pageTitle').textContent = 'Bulk Serial Upload';
-        document.getElementById('pageDesc').textContent = 'Upload one invoice Excel — multiple products auto-detected and saved together';
+        document.getElementById('pageDesc').textContent = 'Upload one invoice Excel - multiple products auto-detected and saved together';
     }
 }
 
@@ -746,7 +746,7 @@ document.getElementById('categorySelect').addEventListener('change', function() 
             .then(data => {
                 npCategoryProducts = data || [];
                 input.placeholder = 'Click to choose existing or type new name (' + npCategoryProducts.length + ' existing products)';
-                // Auto-open suggestions once loaded — admin can see available products immediately
+                // Auto-open suggestions once loaded - admin can see available products immediately
                 if (document.activeElement === input) {
                     npShowProductSuggestions();
                 }
@@ -767,7 +767,7 @@ function npShowProductSuggestions() {
     var catId = document.getElementById('categorySelect').value;
     var q = (input.value || '').toLowerCase();
 
-    // If category not selected yet — helpful hint in dropdown
+    // If category not selected yet - helpful hint in dropdown
     if (!catId) {
         box.innerHTML = '<div style="padding:12px; text-align:center; color:#94a3b8; font-size:.85rem;"><i class="fas fa-info-circle me-1"></i> Select a category first to see existing products</div>';
         box.style.display = 'block';
@@ -789,7 +789,7 @@ function npShowProductSuggestions() {
              + '</div>';
 
     if (matches.length === 0) {
-        html += '<div style="padding:10px 12px; color:#94a3b8; font-size:.82rem; font-style:italic;">No match — press Enter or click outside to create "<strong>' + escapeHtmlInline(input.value) + '</strong>" as a new product.</div>';
+        html += '<div style="padding:10px 12px; color:#94a3b8; font-size:.82rem; font-style:italic;">No match - press Enter or click outside to create "<strong>' + escapeHtmlInline(input.value) + '</strong>" as a new product.</div>';
     } else {
         html += matches.slice(0, 30).map(function(p) {
             return '<div style="padding:8px 12px; cursor:pointer; border-bottom:1px solid #f3f4f6; font-size:.85rem;" onmouseenter="this.style.background=\'#f1f5fb\'" onmouseleave="this.style.background=\'\'" onclick="npPickProduct(' + p.id + ', ' + JSON.stringify(p.item_name).replace(/"/g,'&quot;') + ')">'
@@ -822,7 +822,7 @@ function npProductNameInput() {
         hint.dataset.matchId = '';
         // Only show "new name" hint if there's a value AND category is selected AND products list has been loaded
         if (val.length > 0 && document.getElementById('categorySelect').value) {
-            document.getElementById('npNewNameMsg').innerHTML = 'This name is new — will create <strong>"' + escapeHtmlInline(val) + '"</strong> as a new product in this category.';
+            document.getElementById('npNewNameMsg').innerHTML = 'This name is new - will create <strong>"' + escapeHtmlInline(val) + '"</strong> as a new product in this category.';
             newHint.style.display = '';
         } else {
             newHint.style.display = 'none';
@@ -1007,7 +1007,7 @@ function toggleNewProductSerials() {
 
 function parseSerialsFromText(text) {
     if (!text) return [];
-    // Split on ANY whitespace, comma, semicolon — gap = new serial
+    // Split on ANY whitespace, comma, semicolon - gap = new serial
     var parts = text.split(/[\s,;]+/);
     var out = [];
     var seen = {};
@@ -1460,7 +1460,7 @@ function checkBulkSerialsDb(idx) {
 }
 
 /**
- * In-place warning update — doesn't re-render whole cards, keeps textarea focus.
+ * In-place warning update - doesn't re-render whole cards, keeps textarea focus.
  * Shows: DB duplicates, in-file duplicates (across ALL bulk cards), skipped count/save-count preview.
  */
 function updateBulkDupWarning(idx) {
@@ -1504,7 +1504,7 @@ function updateBulkDupWarning(idx) {
     }
 
     var html = '<div style="background:#fff7ed;border:1px solid #fdba74;color:#9a3412;padding:10px 12px;border-radius:6px;font-size:.78rem;">';
-    html += '<strong><i class="fas fa-info-circle me-1"></i> ' + allSkipCount + ' duplicate(s) detected — will be auto-skipped on save:</strong>';
+    html += '<strong><i class="fas fa-info-circle me-1"></i> ' + allSkipCount + ' duplicate(s) detected - will be auto-skipped on save:</strong>';
 
     if (sameProductDupes.length) {
         var snList = sameProductDupes.map(function(d){ return d.serial; });
@@ -1596,7 +1596,7 @@ function renderBulkCards() {
                 + c.warnings.map(w => '<div><i class="fas fa-exclamation-triangle me-1"></i>' + escapeHtmlBulk(w) + '</div>').join('')
                 + '</div>';
         }
-        // Duplicate warning box — populated in real-time by updateBulkDupWarning (no re-render needed)
+        // Duplicate warning box - populated in real-time by updateBulkDupWarning (no re-render needed)
         var dupHtml = '<div id="bulkDupBox_' + c.idx + '" style="margin-bottom:10px; display:none;"></div>';
         var skippedHtml = '';
         if (c.skipped_text) {
@@ -1698,7 +1698,7 @@ function renderBulkCards() {
              + '<textarea rows="4" class="form-control" id="bulkSerText_' + c.idx + '" oninput="updateBulkField(' + c.idx + ', \'serials_text\', this.value)" style="font-family:monospace; font-size:.82rem;" placeholder="Space, comma or new-line separated serials...">' + escapeHtmlBulk(c.serials.join('\n')) + '</textarea>'
              + '</div>';
 
-        // ── Specifications (collapsible) — hidden if existing ──
+        // ── Specifications (collapsible) - hidden if existing ──
         if (!isExisting) {
             out += '<details style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:0;margin-bottom:12px;">'
                  + '<summary style="padding:12px 14px;cursor:pointer;font-size:.85rem;font-weight:600;color:#4b5563;">Specifications <small style="color:#94a3b8;font-weight:400;">(all optional - click to expand)</small></summary>'
@@ -1730,7 +1730,7 @@ function renderBulkCards() {
                    }).join('')
                  + '</div></div></details>';
 
-            // ── Photos (collapsible) — only for new products ──
+            // ── Photos (collapsible) - only for new products ──
             var imgPreview = c.image_preview ? '<img src="' + c.image_preview + '" style="height:60px;border-radius:6px;margin-top:6px;">' : '';
             out += '<details style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:0;margin-bottom:12px;">'
                  + '<summary style="padding:12px 14px;cursor:pointer;font-size:.85rem;font-weight:600;color:#4b5563;">Photos <small style="color:#94a3b8;font-weight:400;">(optional - click to expand)</small></summary>'

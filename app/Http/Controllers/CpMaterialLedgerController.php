@@ -110,7 +110,7 @@ class CpMaterialLedgerController extends Controller
         if ($product && $inventoryUpdated) {
             $msg .= ' Inventory updated.';
         } elseif ($product && !$inventoryUpdated) {
-            $msg .= ' (Warehouse stock insufficient — inventory not updated.)';
+            $msg .= ' (Warehouse stock insufficient - inventory not updated.)';
         }
         return redirect()->back()->with('success', $msg);
     }

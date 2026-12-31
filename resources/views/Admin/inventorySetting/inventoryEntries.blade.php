@@ -46,7 +46,7 @@
     <div class="pg-head">
         <div>
             <h1>Inventory Entries</h1>
-            <p>All inventory activity log &mdash; who added what, when</p>
+            <p>All inventory activity log - who added what, when</p>
         </div>
         <a href="{{ route('inventoryAddProduct') }}" class="btn-blue">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>

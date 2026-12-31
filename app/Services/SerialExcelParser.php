@@ -7,7 +7,7 @@ use App\Models\ProductSerial;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
 /**
- * SerialExcelParser — simple two-column logic.
+ * SerialExcelParser - simple two-column logic.
  *
  * Column A = ID / # (row number 1, 2, 3...)
  * Column B = Item & Description (product name, then SR.NO, then serials, then warranty text)
@@ -87,7 +87,7 @@ class SerialExcelParser
                 continue;
             }
 
-            // Non-empty item cell — behavior depends on mode
+            // Non-empty item cell - behavior depends on mode
             if ($mode === 'header') {
                 // Append to product name (multi-line product names)
                 $current['product_name'] = trim($current['product_name'] . ' ' . $itemCell);
@@ -150,7 +150,7 @@ class SerialExcelParser
             }
         }
 
-        // Pass 2: no explicit header — guess by content
+        // Pass 2: no explicit header - guess by content
         // Find first column that has consecutive integers 1, 2, 3
         $intCounts = [];
         foreach ($rows as $row) {

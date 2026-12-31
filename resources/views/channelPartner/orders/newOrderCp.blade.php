@@ -595,7 +595,7 @@ function loadProducts(categoryId, subcategoryId, selectElement) {
                     if (qty <= 0) return;
                     var price = parseFloat(product.current_sale_price) || 0;
                     var name = product.product_name || product.item_name || product.name;
-                    var priceStr = price > 0 ? ' — ₹' + price.toLocaleString('en-IN') : '';
+                    var priceStr = price > 0 ? ' - ₹' + price.toLocaleString('en-IN') : '';
                     selectElement.append('<option value="' + product.id + '" data-stock="' + qty + '" data-price="' + price + '">' + name + priceStr + ' (' + qty + ' avl)</option>');
                 });
             }

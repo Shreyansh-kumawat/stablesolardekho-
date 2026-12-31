@@ -252,7 +252,7 @@
                     <div>
                         <div class="cart-item-subtotal">Subtotal</div>
                         <div class="cart-item-subtotal-val">
-                            @if($item['product']->current_sale_price) &#8377;{{ number_format($subtotal, 0) }} @else &mdash; @endif
+                            @if($item['product']->current_sale_price) &#8377;{{ number_format($subtotal, 0) }} @else - @endif
                         </div>
                     </div>
                     <form action="{{ route('cart.remove') }}" method="POST">
@@ -275,7 +275,7 @@
                 </h3>
                 <div class="summary-row">
                     <span class="summary-label">Subtotal ({{ count($products) }} items)</span>
-                    <span class="summary-value">@if($total > 0) &#8377;{{ number_format($total, 0) }} @else &mdash; @endif</span>
+                    <span class="summary-value">@if($total > 0) &#8377;{{ number_format($total, 0) }} @else - @endif</span>
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Shipping</span>
@@ -283,7 +283,7 @@
                 </div>
                 <div class="summary-row">
                     <span class="summary-total-label">Total</span>
-                    <span class="summary-total">@if($total > 0) &#8377;{{ number_format($total, 0) }} @else &mdash; @endif</span>
+                    <span class="summary-total">@if($total > 0) &#8377;{{ number_format($total, 0) }} @else - @endif</span>
                 </div>
 
                 <a href="{{ route('order.checkout') }}" class="summary-cta">

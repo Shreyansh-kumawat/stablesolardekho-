@@ -131,7 +131,7 @@
                     @foreach($products as $product)
                     @php $whStock = $product->inventory ? $product->inventory->available_qty : 0; @endphp
                     <div class="ss-option" data-value="{{ $product->id }}" data-text="{{ $product->item_name }} ({{ $product->item_code }})" onclick="ssPick(this)">
-                        <strong>{{ $product->item_name }}</strong> <span style="color:#9ca3af;font-size:.75rem;">{{ $product->item_code }} — Stock: {{ $whStock }}</span>
+                        <strong>{{ $product->item_name }}</strong> <span style="color:#9ca3af;font-size:.75rem;">{{ $product->item_code }} - Stock: {{ $whStock }}</span>
                     </div>
                     @endforeach
                 </div>

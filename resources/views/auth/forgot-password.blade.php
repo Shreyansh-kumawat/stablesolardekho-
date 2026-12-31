@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Forgot Password — {{ config('app.name', 'Stable Solar Dekho') }}</title>
+    <title>Forgot Password - {{ config('app.name', 'Stable Solar Dekho') }}</title>
     <link rel="stylesheet" href="/assets/css/toastr.min.css">
     @include('auth.partials.otp-card-style')
 </head>

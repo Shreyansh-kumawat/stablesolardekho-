@@ -80,7 +80,7 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
                     <div>
                         <p style="color:#94a3b8;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;">Your Cashback Slab</p>
-                        <p style="color:#fff;font-size:1rem;font-weight:700;margin:0;">{{ $successfulReferrals }} successful referral{{ $successfulReferrals != 1 ? 's' : '' }} &mdash; <span style="color:#f97316;">{{ $currentSlabPct }}%</span> cashback on next referral</p>
+                        <p style="color:#fff;font-size:1rem;font-weight:700;margin:0;">{{ $successfulReferrals }} successful referral{{ $successfulReferrals != 1 ? 's' : '' }} - <span style="color:#f97316;">{{ $currentSlabPct }}%</span> cashback on next referral</p>
                     </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">

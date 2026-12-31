@@ -46,7 +46,7 @@
     }
     .cat-scroll::-webkit-scrollbar { display: none; }
 
-    /* category card — image on top, text below, no bg */
+    /* category card - image on top, text below, no bg */
     .cat-card {
         flex-shrink: 0;
         width: 148px;
@@ -673,11 +673,11 @@ $catGradients = [
         @php
         $benefits = [
             ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/><circle cx="12" cy="12" r="5"/></svg>', 'title'=>'Save Up to 90% on Bills', 'desc'=>'Solar panels generate free electricity from sunlight, slashing your monthly bill from day one.'],
-            ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>', 'title'=>'25+ Years of Performance', 'desc'=>'Built to last with minimal maintenance — top-tier panels deliver reliable output for over two decades.'],
+            ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>', 'title'=>'25+ Years of Performance', 'desc'=>'Built to last with minimal maintenance - top-tier panels deliver reliable output for over two decades.'],
             ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 12.5l3 3 7-7"/></svg>', 'title'=>'100% Clean Energy', 'desc'=>'Zero carbon emissions, zero pollution. Power your home with pure, renewable sunlight energy.'],
             ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5h-4l-1-2H10L9 5H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2z"/><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/></svg>', 'title'=>'Govt. Subsidy up to 40%', 'desc'=>'Central government offers up to 40% subsidy on residential rooftop solar under PM Surya Ghar Yojana.'],
-            ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>', 'title'=>'Property Value Boost', 'desc'=>'Solar-equipped homes sell 10–15% higher — a smart upgrade that pays for itself and adds resale value.'],
-            ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>', 'title'=>'End-to-End Service', 'desc'=>'From site survey to installation and subsidy paperwork — our certified team handles everything for you.'],
+            ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>', 'title'=>'Property Value Boost', 'desc'=>'Solar-equipped homes sell 10–15% higher - a smart upgrade that pays for itself and adds resale value.'],
+            ['icon'=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>', 'title'=>'End-to-End Service', 'desc'=>'From site survey to installation and subsidy paperwork - our certified team handles everything for you.'],
         ];
         @endphp
         @foreach($benefits as $i => $b)

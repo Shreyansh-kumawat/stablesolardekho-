@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    <title>Login — {{ config('app.name', 'Solar Panel') }}</title>
+    <title>Login - {{ config('app.name', 'Solar Panel') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link href="{{ asset('css/themes/solar-energy.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/toastr.min.css">
@@ -246,7 +246,7 @@
 
             <div class="brand-headline">
                 <h1>Power Your Home<br>with <span>Clean Energy</span></h1>
-                <p>Manage your solar installations, track performance, and monitor your savings — all in one place.</p>
+                <p>Manage your solar installations, track performance, and monitor your savings - all in one place.</p>
             </div>
 
             <div class="brand-features">
@@ -270,9 +270,9 @@
                 @csrf
 
                 <div class="f-group">
-                    <label class="f-label" for="email">Email Address</label>
-                    <input class="f-input" id="email" type="email" name="email"
-                        value="{{ old('email') }}" required autofocus placeholder="you@example.com">
+                    <label class="f-label" for="email">Email or Mobile Number</label>
+                    <input class="f-input" id="email" type="text" name="email" autocomplete="username" autocapitalize="none"
+                        value="{{ old('email') }}" required autofocus placeholder="Email or 10-digit mobile number">
                     @error('email') <div class="f-error">{{ $message }}</div> @enderror
                 </div>
 
